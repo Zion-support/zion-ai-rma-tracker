@@ -1,0 +1,143 @@
+{
+  "locales": {
+    "en": {
+      "route": "",
+      "directory": "en",
+      "language": "English",
+      "copy": [
+        "RMA handoff checklist",
+        "Read-only guidance. This page does not open returns, predict dates, send data or post credits.",
+        "Fictional case: delivery is not acceptance",
+        "The carrier marks fictional RMA-014 delivered. The vendor has not confirmed acceptance and Finance has no credit note. Record delivery; leave acceptance and credit pending.",
+        "File the carrier receipt separately from the vendor’s written acceptance.",
+        "Have the returns owner confirm acceptance and record the next update.",
+        "Close the credit item only after Finance reconciles the matching credit note.",
+        "Verify the returned equipment",
+        "Back to the app directory",
+        "Languages",
+        "Related resources (in English)",
+        "Source repository",
+        "Plans & pricing (English)",
+        "Ask about free Discovery by email"
+      ]
+    },
+    "pt-BR": {
+      "route": "pt-br",
+      "directory": "pt",
+      "language": "Português (Brasil)",
+      "copy": [
+        "Checklist de devolução de equipamento (RMA)",
+        "Guia de consulta. Esta página não abre devoluções, prevê prazos, envia dados nem lança créditos.",
+        "Caso fictício: entrega não é aceite",
+        "A transportadora marca o RMA fictício RMA-014 como entregue. O fornecedor não confirmou o aceite, e o Financeiro não recebeu a nota de crédito. Registre a entrega e mantenha o aceite e o crédito pendentes.",
+        "Separe o comprovante de entrega do aceite escrito do fornecedor.",
+        "Peça à pessoa responsável pela devolução que confirme o aceite e registre a próxima atualização.",
+        "Encerre a pendência de crédito só depois que o Financeiro conciliar a nota de crédito correspondente.",
+        "Verificar o equipamento devolvido",
+        "Voltar ao diretório de apps",
+        "Idiomas",
+        "Recursos relacionados (em inglês)",
+        "Repositório de código",
+        "Planos e preços (em inglês)",
+        "Perguntar por e-mail sobre o Discovery gratuito"
+      ]
+    },
+    "es": {
+      "route": "es",
+      "directory": "es",
+      "language": "Español",
+      "copy": [
+        "Lista de control de devoluciones (RMA)",
+        "Guía de consulta. Esta página no abre devoluciones, predice plazos, envía datos ni registra abonos.",
+        "Caso ficticio: entrega no significa aceptación",
+        "El transportista marca el RMA ficticio RMA-014 como entregado. El proveedor no ha confirmado la aceptación y Finanzas no tiene la nota de crédito. Registra la entrega; deja pendientes la aceptación y el abono.",
+        "Separa el comprobante de entrega de la aceptación escrita del proveedor.",
+        "Pide a la persona responsable que confirme la aceptación y registre la próxima actualización.",
+        "Cierra el abono solo después de que Finanzas concilie la nota de crédito correspondiente.",
+        "Verificar el equipo devuelto",
+        "Volver al directorio de apps",
+        "Idiomas",
+        "Recursos relacionados (en inglés)",
+        "Repositorio de código",
+        "Planes y precios (en inglés)",
+        "Consultar por correo sobre el Discovery gratuito"
+      ]
+    },
+    "fr": {
+      "route": "fr",
+      "directory": "fr",
+      "language": "Français",
+      "copy": [
+        "Liste de contrôle pour un retour de matériel (RMA)",
+        "Guide en lecture seule. Cette page n’ouvre aucun retour, ne prédit aucun délai, ne transmet aucune donnée et ne comptabilise aucun avoir.",
+        "Cas fictif : la livraison ne vaut pas acceptation",
+        "Le transporteur indique que le retour fictif RMA-014 a été livré. Le fournisseur n’a pas confirmé son acceptation et le service financier n’a reçu aucun avoir. Enregistrez la livraison ; laissez l’acceptation et l’avoir en attente.",
+        "Séparez le justificatif de livraison de l’acceptation écrite du fournisseur.",
+        "Demandez au responsable des retours de confirmer l’acceptation et de consigner la prochaine mise à jour.",
+        "Ne clôturez l’avoir qu’après rapprochement de l’avoir correspondant par le service financier.",
+        "Vérifier le matériel retourné",
+        "Revenir à l’annuaire d’applications",
+        "Langues",
+        "Ressources associées (en anglais)",
+        "Dépôt du code",
+        "Offres et tarifs (en anglais)",
+        "Se renseigner par e-mail sur le Discovery gratuit"
+      ]
+    },
+    "de": {
+      "route": "de",
+      "directory": "de",
+      "language": "Deutsch",
+      "copy": [
+        "Checkliste für eine Hardwarerücksendung (RMA)",
+        "Schreibgeschützter Leitfaden. Diese Seite legt keine Rücksendung an, prognostiziert keine Termine, versendet keine Daten und verbucht keine Gutschriften.",
+        "Fiktives Beispiel: Zustellung ist keine Annahme",
+        "Der Transportdienst meldet die fiktive Rücksendung RMA-014 als zugestellt. Der Lieferant hat die Annahme nicht bestätigt, und der Buchhaltung liegt keine Gutschrift vor. Erfassen Sie die Zustellung; Annahme und Gutschrift bleiben offen.",
+        "Erfassen Sie den Zustellnachweis separat von der schriftlichen Annahme des Lieferanten.",
+        "Bitten Sie die zuständige Person, die Annahme zu klären und die nächste Statusmeldung zu dokumentieren.",
+        "Schließen Sie den Gutschriftposten erst nach dem Abgleich der zugehörigen Gutschrift durch die Buchhaltung.",
+        "Zurückgesendetes Gerät prüfen",
+        "Zurück zum App-Verzeichnis",
+        "Sprachen",
+        "Verwandte Ressourcen (auf Englisch)",
+        "Quellcode-Repository",
+        "Tarife und Preise (auf Englisch)",
+        "Per E-Mail nach dem kostenlosen Discovery fragen"
+      ]
+    }
+  },
+  "links": [
+    [
+      "https://ziontechgroup.com/",
+      "Home"
+    ],
+    [
+      "https://ziontechgroup.com/en/plans/",
+      "Plans & Pricing"
+    ],
+    [
+      "https://ziontechgroup.com/zion-ai-quote-builder/",
+      "AI Quote Builder"
+    ],
+    [
+      "https://ziontechgroup.com/zion-ai-spare-parts-matcher/",
+      "Spare Parts Matcher"
+    ],
+    [
+      "https://ziontechgroup.com/zion-ai-field-dispatch-optimizer/",
+      "Field Dispatch Optimizer"
+    ],
+    [
+      "https://ziontechgroup.com/zion-ai-ticket-triage/",
+      "Ticket Triage"
+    ],
+    [
+      "https://ziontechgroup.com/zion-sla-cost-calculator/",
+      "SLA Cost Calculator"
+    ],
+    [
+      "https://ziontechgroup.com/zion-ai-agent-marketplace/",
+      "Agent Marketplace"
+    ]
+  ]
+}
