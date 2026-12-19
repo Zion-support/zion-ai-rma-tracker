@@ -23,3 +23,9 @@ Zion AI RMA Tracker — end-to-end RMA lifecycle management with AI status predi
 ---
 🗂️ [Master directory — Zion App Network](https://github.com/Zion-support/zion-app-network) · Live hub: https://ziontechgroup.com/zion-app-network/ · Apps hub: https://ziontechgroup.com/zion-apps-hub/
 © 2026 Zion Tech Group · https://ziontechgroup.com/
+
+## Read-only RMA handoff checklist
+
+Use the language selector on the homepage for EN, PT-BR, ES, FR and DE. The fictional example separates carrier delivery, vendor acceptance and finance credit. It does not process returns, predict dates, send data or post credit.
+
+Regenerate via `node scripts/build.mjs`; validate via `node scripts/build.mjs --check`. Browser QA runs the checked-in pages and local destination fixtures at 390px and 1366px without external navigation.
