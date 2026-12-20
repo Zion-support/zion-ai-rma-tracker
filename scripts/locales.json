@@ -19,6 +19,10 @@
         "Source repository",
         "Plans & pricing (English)",
         "Ask about free Discovery by email"
+      ],
+      "warrantyLink": [
+        "Review the warranty evidence checklist",
+        "Warranty evidence does not replace the vendor’s written acceptance."
       ]
     },
     "pt-BR": {
@@ -40,6 +44,10 @@
         "Repositório de código",
         "Planos e preços (em inglês)",
         "Perguntar por e-mail sobre o Discovery gratuito"
+      ],
+      "warrantyLink": [
+        "Consultar o checklist de evidências de garantia",
+        "A documentação de garantia não substitui o aceite por escrito do fornecedor."
       ]
     },
     "es": {
@@ -61,6 +69,10 @@
         "Repositorio de código",
         "Planes y precios (en inglés)",
         "Consultar por correo sobre el Discovery gratuito"
+      ],
+      "warrantyLink": [
+        "Consultar la lista de comprobación de la garantía",
+        "La documentación de la garantía no sustituye la aceptación por escrito del proveedor."
       ]
     },
     "fr": {
@@ -82,6 +94,10 @@
         "Dépôt du code",
         "Offres et tarifs (en anglais)",
         "Se renseigner par e-mail sur le Discovery gratuit"
+      ],
+      "warrantyLink": [
+        "Consulter la liste des justificatifs de garantie",
+        "Les justificatifs de garantie ne remplacent pas l’acceptation écrite du fournisseur."
       ]
     },
     "de": {
@@ -103,6 +119,10 @@
         "Quellcode-Repository",
         "Tarife und Preise (auf Englisch)",
         "Per E-Mail nach dem kostenlosen Discovery fragen"
+      ],
+      "warrantyLink": [
+        "Checkliste für Garantienachweise ansehen",
+        "Garantienachweise ersetzen nicht die schriftliche Annahme durch den Lieferanten."
       ]
     }
   },
