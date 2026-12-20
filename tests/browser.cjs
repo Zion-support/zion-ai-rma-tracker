@@ -14,9 +14,13 @@ async function check(files, chromium, launchOptions = {}) {
       const page = await browser.newPage({viewport:{width,height:768}});
       const guide = origin + '/zion-app-network/asset-return-verification-guide' + (suffix && '-' + suffix) + '.html';
       const directory = origin + '/zion-app-network/directory-' + dir + '.html';
+      const warranty = origin + '/warranty-lens/' + (suffix ? filename(suffix) : '') + '#warranty-example';
       await page.route('**/*', route => {
         const u = new URL(route.request().url());
         if (u.origin !== origin) return route.abort();
+        if (u.href === warranty.split('#')[0]) {
+          return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="warranty-example" tabindex="-1">Warranty fixture</h1></main></html>'});
+        }
         if (u.pathname.startsWith(prefix)) {
           const name = u.pathname.slice(prefix.length) || 'index.html';
           if (files[name]) return route.fulfill({contentType:'text/html; charset=utf-8',body:files[name]});
@@ -39,6 +43,10 @@ async function check(files, chromium, launchOptions = {}) {
       const scenario=await page.locator('.example p').first().innerText();
       assert.match(scenario,/RMA-014/);
       assert.equal(await page.locator('#rma-example ~ ol > li').count(),3);
+      const warrantyLink = page.locator('section[aria-labelledby="rma-example"] #warranty-checklist');
+      assert.equal(await warrantyLink.count(),1);
+      assert.equal(await page.locator('a[href^="'+origin+'/warranty-lens/"]').count(),1);
+      assert.ok((await warrantyLink.innerText()).trim());
       assert.equal(await page.locator('#plans').getAttribute('href'),origin+'/en/plans/');
       assert.equal(await page.locator('#discovery').getAttribute('href'),'mailto:commercial@ziontechgroup.com?subject=RMA Tracker — Demo request');
       assert.equal(await page.locator('nav [aria-current="page"]').getAttribute('hreflang'),lang);
@@ -50,6 +58,19 @@ async function check(files, chromium, launchOptions = {}) {
       assert.equal(await page.locator(':focus').getAttribute('id'),'asset-return-guide');
       assert.equal(await page.locator(':focus').getAttribute('hreflang'),lang);
       assert.equal(await page.locator(':focus').getAttribute('href'),guide);
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('id'),'warranty-checklist');
+      assert.equal(await page.locator(':focus').getAttribute('hreflang'),lang);
+      assert.equal(await page.locator(':focus').getAttribute('href'),warranty);
+      await Promise.all([page.waitForURL(warranty),page.keyboard.press('Enter')]);
+      await page.waitForFunction(() => document.activeElement?.id === 'warranty-example', undefined, {timeout:5000});
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      await page.goto(href(suffix) + '#rma-example');
+      await page.waitForFunction(() => document.activeElement?.id === 'rma-example', undefined, {timeout:5000});
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('id'),'asset-return-guide');
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('id'),'warranty-checklist');
       await page.keyboard.press('Tab');
       assert.equal(await page.locator(':focus').getAttribute('id'),'directory-return');
       assert.equal(await page.locator(':focus').getAttribute('hreflang'),lang);
@@ -63,7 +84,7 @@ async function check(files, chromium, launchOptions = {}) {
       await page.locator('nav a[hreflang="'+nextLang+'"]').press('Enter');
       await page.waitForURL(href(nextSuffix));
       assert.equal(await page.locator('html').getAttribute('lang'),nextLang);
-      console.log(lang+' '+width+'px: keyboard, language and links OK');
+      console.log(lang+' '+width+'px: keyboard, language, warranty link and legacy links OK');
       await page.close();
     }
   } finally {

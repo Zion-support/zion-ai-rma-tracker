@@ -8,10 +8,12 @@ const slug = loc => loc.route ? 'index-' + loc.route + '.html' : '';
 const file = loc => slug(loc) || 'index.html';
 const guide = loc => network + 'asset-return-verification-guide' + (loc.route ? '-' + loc.route : '') + '.html';
 const directory = loc => network + 'directory-' + loc.directory + '.html';
+const warranty = loc => host + '/warranty-lens/' + slug(loc) + '#warranty-example';
 const escape = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const css = 'body{font-family:system-ui,Arial,sans-serif;max-width:900px;margin:auto;padding:24px;line-height:1.6;overflow-wrap:anywhere;color:#1a1a2e}h1,h2{color:#172b52}a{color:#0b3d91}a:focus-visible{outline:3px solid #0b3d91;outline-offset:3px}nav ul{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}nav a,.actions a{display:inline-block;padding:8px 0}nav a[aria-current]{font-weight:700}.example{padding:16px;border:1px solid #a5b6d4;border-radius:10px;background:#f4f7fb}.example h2{margin-top:0}footer{border-top:1px solid #a5b6d4;margin-top:28px;padding-top:12px}';
 function render(lang, loc) {
   const [subtitle, intro, scenario, text, delivery, review, credit, guideLabel, dirLabel, languageLabel, resources, sourceLabel, plans, discovery] = loc.copy.map(escape);
+  const [warrantyLabel, warrantyNote] = loc.warrantyLink.map(escape);
   const translations = Object.entries(data.locales).map(([l,x]) =>
     '<link rel="alternate" hreflang="' + l + '" href="' + base + slug(x) + '">');
   const nav = Object.entries(data.locales).map(([l,x]) => '<li><a href="./' + slug(x) + '" lang="' + l + '" hreflang="' + l + '"' +
@@ -31,6 +33,7 @@ function render(lang, loc) {
     '<h2 id="rma-example" tabindex="-1">' + scenario + '</h2>', '<p>' + text + '</p>',
     '<ol><li>' + delivery + '</li><li>' + review + '</li><li>' + credit + '</li></ol>',
     '<p class="actions"><a id="asset-return-guide" href="' + guide(loc) + '" hreflang="' + lang + '">' + guideLabel + '</a></p>',
+    '<p class="actions"><a id="warranty-checklist" href="' + warranty(loc) + '" hreflang="' + lang + '">' + warrantyLabel + '</a>. ' + warrantyNote + '</p>',
     '</section>', '<p class="actions"><a id="directory-return" href="' + directory(loc) + '" hreflang="' + lang + '">' + dirLabel + '</a></p>',
     '<section><h2>' + resources + '</h2><ul>', ...related, '</ul></section>', '</main>',
     '<aside aria-label="Zion Tech Group"><p><a id="plans" href="' + host + '/en/plans/" hreflang="en">' + plans + '</a> · <a id="discovery" href="' + 'mailto:commercial@ziontechgroup.com?subject=RMA Tracker — Demo request">' + discovery + '</a></p></aside>',
