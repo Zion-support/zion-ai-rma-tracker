@@ -12,7 +12,7 @@ async function check(files, chromium, launchOptions = {}) {
   try {
     for (const width of [390,1366]) for (const [lang,suffix,dir] of entries) {
       const page = await browser.newPage({viewport:{width,height:768}});
-      const guide = origin + '/zion-app-network/asset-return-verification-guide' + (suffix && '-' + suffix) + '.html';
+      const guide = origin + '/zion-app-network/asset-return-verification-guide' + (suffix && '-' + suffix) + '.html#split-custody';
       const directory = origin + '/zion-app-network/directory-' + dir + '.html';
       const warranty = origin + '/warranty-lens/' + (suffix ? filename(suffix) : '') + '#warranty-example';
       await page.route('**/*', route => {
@@ -25,7 +25,11 @@ async function check(files, chromium, launchOptions = {}) {
           const name = u.pathname.slice(prefix.length) || 'index.html';
           if (files[name]) return route.fulfill({contentType:'text/html; charset=utf-8',body:files[name]});
         }
-        if (u.href === guide.split('#')[0] || u.href === directory) {
+        if (u.href === guide.split('#')[0]) {
+          const body = '<!doctype html><html lang="'+lang+'"><main><section id="split-custody" tabindex="-1"><h1>Split return evidence fixture</h1><a href="'+href(suffix)+'#rma-example">RMA example</a></section></main></html>';
+          return route.fulfill({contentType:'text/html; charset=utf-8',body});
+        }
+        if (u.href === directory) {
           return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="before-work">Reference fixture</h1></main></html>'});
         }
         return route.abort();
@@ -77,9 +81,20 @@ async function check(files, chromium, launchOptions = {}) {
       assert.equal(await page.locator(':focus').getAttribute('href'),directory);
       await Promise.all([page.waitForURL(directory),page.keyboard.press('Enter')]);
       await page.goBack();
-      await page.locator('#asset-return-guide').press('Enter');
-      await page.waitForURL(guide);
-      await page.goBack();
+      await page.goto(href(suffix));
+      await page.goto(href(suffix) + '#rma-example');
+      await page.waitForFunction(() => document.activeElement?.id === 'rma-example', undefined, {timeout:5000});
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('id'),'asset-return-guide');
+      assert.ok((await page.locator(':focus').innerText()).trim());
+      await Promise.all([page.waitForURL(guide),page.keyboard.press('Enter')]);
+      await page.waitForFunction(() => document.activeElement?.id === 'split-custody', undefined, {timeout:5000});
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('href'),href(suffix) + '#rma-example');
+      await Promise.all([page.waitForURL(href(suffix) + '#rma-example'),page.keyboard.press('Enter')]);
+      await page.waitForFunction(() => document.activeElement?.id === 'rma-example', undefined, {timeout:5000});
+      console.log(lang+' '+width+'px: native split-custody focus and same-language RMA return OK');
       const [nextLang,nextSuffix] = entries[(entries.findIndex(x=>x[0]===lang)+1)%entries.length];
       await page.locator('nav a[hreflang="'+nextLang+'"]').press('Enter');
       await page.waitForURL(href(nextSuffix));
