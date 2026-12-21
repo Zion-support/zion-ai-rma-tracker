@@ -6,7 +6,7 @@ const network = host + '/zion-app-network/';
 const source = 'https://github.com/Zion-support/zion-ai-rma-tracker';
 const slug = loc => loc.route ? 'index-' + loc.route + '.html' : '';
 const file = loc => slug(loc) || 'index.html';
-const guide = loc => network + 'asset-return-verification-guide' + (loc.route ? '-' + loc.route : '') + '.html';
+const guide = loc => network + 'asset-return-verification-guide' + (loc.route ? '-' + loc.route : '') + '.html#split-custody';
 const directory = loc => network + 'directory-' + loc.directory + '.html';
 const warranty = loc => host + '/warranty-lens/' + slug(loc) + '#warranty-example';
 const escape = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
