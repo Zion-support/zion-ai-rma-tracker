@@ -14,6 +14,9 @@ const css = 'body{font-family:system-ui,Arial,sans-serif;max-width:900px;margin:
 function render(lang, loc) {
   const [subtitle, intro, scenario, text, delivery, review, credit, guideLabel, dirLabel, languageLabel, resources, sourceLabel, plans, discovery] = loc.copy.map(escape);
   const [warrantyLabel, warrantyNote] = loc.warrantyLink.map(escape);
+  const plansURL = host + (lang === 'pt-BR' ? '/plans/' : '/en/plans/');
+  const plansLang = lang === 'pt-BR' ? 'pt-BR' : 'en';
+  const discoveryURL = host + (lang === 'pt-BR' ? '' : '/' + lang) + '/discovery/#dq';
   const translations = Object.entries(data.locales).map(([l,x]) =>
     '<link rel="alternate" hreflang="' + l + '" href="' + base + slug(x) + '">');
   const nav = Object.entries(data.locales).map(([l,x]) => '<li><a href="./' + slug(x) + '" lang="' + l + '" hreflang="' + l + '"' +
@@ -36,7 +39,7 @@ function render(lang, loc) {
     '<p class="actions"><a id="warranty-checklist" href="' + warranty(loc) + '" hreflang="' + lang + '">' + warrantyLabel + '</a>. ' + warrantyNote + '</p>',
     '</section>', '<p class="actions"><a id="directory-return" href="' + directory(loc) + '" hreflang="' + lang + '">' + dirLabel + '</a></p>',
     '<section><h2>' + resources + '</h2><ul>', ...related, '</ul></section>', '</main>',
-    '<aside aria-label="Zion Tech Group"><p><a id="plans" href="' + host + '/en/plans/" hreflang="en">' + plans + '</a> · <a id="discovery" href="' + 'mailto:commercial@ziontechgroup.com?subject=RMA Tracker — Demo request">' + discovery + '</a></p></aside>',
+    '<aside aria-label="Zion Tech Group"><p><a id="plans" href="' + plansURL + '" hreflang="' + plansLang + '">' + plans + '</a> · <a id="discovery" href="' + discoveryURL + '" hreflang="' + lang + '">' + discovery + '</a></p></aside>',
     '<footer><a href="' + source + '">' + sourceLabel + '</a> · <a href="mailto:commercial@ziontechgroup.com">commercial@ziontechgroup.com</a> · © 2026 Zion Tech Group</footer>',
     '</body>', '</html>', '',
   ].join('\n');
