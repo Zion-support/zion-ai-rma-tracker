@@ -1,6 +1,26 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const discoveryLabels = {"en":"Explore free online Discovery","pt-BR":"Explorar o Discovery online gratuito","es":"Explorar el Discovery gratuito en línea","fr":"Explorer le Discovery gratuit en ligne","de":"Kostenloses Online-Discovery erkunden"};
+const planLabels = {en:'Plans & pricing (English)','pt-BR':'Planos e preços',es:'Planes y precios (en inglés)',fr:'Offres et tarifs (en anglais)',de:'Tarife und Preise (auf Englisch)'};
+const origin = 'https://ziontechgroup.com';
+const plansFor = lang => origin + (lang === 'pt-BR' ? '/plans/' : '/en/plans/');
+const plansLanguage = lang => lang === 'pt-BR' ? 'pt-BR' : 'en';
+const discoveryFor = lang => origin + (lang === 'pt-BR' ? '' : '/' + lang) + '/discovery/';
+function checkFooter(files) {
+  for(const [lang,label] of Object.entries(discoveryLabels)) {
+    const file = lang==='en'?'index.html':'index-'+lang.toLowerCase()+'.html';
+    const html = files[file];
+    const direct = [...html.matchAll(/<a id="discovery" href="([^"]+)" hreflang="([^"]+)">([^<]+)<\/a>/g)];
+    assert.deepEqual(direct.map(([,href,language,text])=>[href,language,text]), [[discoveryFor(lang)+'#dq',lang,label]],lang);
+    const plans = [...html.matchAll(/<a id="plans" href="([^"]+)" hreflang="([^"]+)">([^<]+)<\/a>/g)];
+    assert.deepEqual(plans.map(([,href,language,text])=>[href,language,text.replaceAll('&amp;','&')]),[[plansFor(lang),plansLanguage(lang),planLabels[lang]]],lang);
+    assert.equal((html.match(/href="mailto:commercial@ziontechgroup\.com"/g)||[]).length,1,lang);
+    assert.equal((html.match(/href="https:\/\/ziontechgroup\.com\/en\/plans\/" lang="en"/g)||[]).length,1,lang);
+    assert.ok(!html.includes('RMA Tracker — Demo request'),lang);
+  }
+  console.log('Five direct Discovery and Plans contracts; Commercial contact and English reference preserved');
+}
 async function check(files, chromium, launchOptions = {}) {
   const assert = require('node:assert/strict');
   const origin = 'https://ziontechgroup.com';
@@ -15,9 +35,16 @@ async function check(files, chromium, launchOptions = {}) {
       const guide = origin + '/zion-app-network/asset-return-verification-guide' + (suffix && '-' + suffix) + '.html#split-custody';
       const directory = origin + '/zion-app-network/directory-' + dir + '.html';
       const warranty = origin + '/warranty-lens/' + (suffix ? filename(suffix) : '') + '#warranty-example';
+      const plans = plansFor(lang);
+      const discovery = discoveryFor(lang);
+      const requests = [];
       await page.route('**/*', route => {
         const u = new URL(route.request().url());
-        if (u.origin !== origin) return route.abort();
+        requests.push([route.request().method(),u.href]);
+        if (u.origin !== origin || route.request().method() !== 'GET') return route.abort();
+        // Separately verified public routes; deterministic fixtures perform no external requests.
+        if (u.href === plans) return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+plansLanguage(lang)+'"><head><link rel="canonical" href="'+plans+'"></head><main><h1>Plans fixture</h1></main></html>'});
+        if (u.href === discovery) return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+discovery+'"></head><main><h1>Discovery fixture</h1><section id="dq"><h2>Priorities</h2></section></main></html>'});
         if (u.href === warranty.split('#')[0]) {
           return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="warranty-example" tabindex="-1">Warranty fixture</h1></main></html>'});
         }
@@ -51,8 +78,13 @@ async function check(files, chromium, launchOptions = {}) {
       assert.equal(await warrantyLink.count(),1);
       assert.equal(await page.locator('a[href^="'+origin+'/warranty-lens/"]').count(),1);
       assert.ok((await warrantyLink.innerText()).trim());
-      assert.equal(await page.locator('#plans').getAttribute('href'),origin+'/en/plans/');
-      assert.equal(await page.locator('#discovery').getAttribute('href'),'mailto:commercial@ziontechgroup.com?subject=RMA Tracker — Demo request');
+      assert.equal(await page.locator('#plans').getAttribute('href'),plans);
+      assert.equal(await page.locator('#plans').getAttribute('hreflang'),plansLanguage(lang));
+      assert.equal(await page.locator('#plans').innerText(),planLabels[lang]);
+      assert.equal(await page.locator('#discovery').getAttribute('href'),discovery+'#dq');
+      assert.equal(await page.locator('#discovery').getAttribute('hreflang'),lang);
+      assert.equal(await page.locator('#discovery').innerText(),discoveryLabels[lang]);
+      assert.equal(await page.locator('footer a[href="mailto:commercial@ziontechgroup.com"]').count(),1);
       assert.equal(await page.locator('nav [aria-current="page"]').getAttribute('hreflang'),lang);
       for (const [l,s] of entries) {
         assert.equal(await page.locator('nav a[hreflang="'+l+'"]').evaluate(e=>e.href),href(s));
@@ -95,6 +127,20 @@ async function check(files, chromium, launchOptions = {}) {
       await Promise.all([page.waitForURL(href(suffix) + '#rma-example'),page.keyboard.press('Enter')]);
       await page.waitForFunction(() => document.activeElement?.id === 'rma-example', undefined, {timeout:5000});
       console.log(lang+' '+width+'px: native split-custody focus and same-language RMA return OK');
+      await page.locator('#plans').press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('id'),'discovery');
+      await Promise.all([page.waitForURL(discovery+'#dq'),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),discovery);
+      assert.equal(await page.locator('#dq').count(),1);
+      await page.goto(href(suffix));
+      await page.locator('#plans').press('Enter');
+      await page.waitForURL(plans);
+      assert.equal(await page.locator('html').getAttribute('lang'),plansLanguage(lang));
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),plans);
+      await page.goto(href(suffix));
+      assert.ok(requests.every(([method,url])=>method==='GET' && (url.startsWith(origin+prefix)||[guide.split('#')[0],warranty.split('#')[0],directory,plans,discovery].includes(url))));
+      console.log(lang+' '+width+'px: direct native Discovery #dq and Plans language; no email send');
       const [nextLang,nextSuffix] = entries[(entries.findIndex(x=>x[0]===lang)+1)%entries.length];
       await page.locator('nav a[hreflang="'+nextLang+'"]').press('Enter');
       await page.waitForURL(href(nextSuffix));
@@ -108,4 +154,8 @@ async function check(files, chromium, launchOptions = {}) {
 }
 const names = ['index.html','index-pt-br.html','index-es.html','index-fr.html','index-de.html'];
 const files = Object.fromEntries(names.map(name => [name,fs.readFileSync(path.join(__dirname,'..',name),'utf8')]));
-check(files,chromium).catch(e=>{console.error(e);process.exitCode=1;});
+checkFooter(files);
+if(!process.argv.includes('--static-only')) {
+  const {chromium} = require('playwright');
+  check(files,chromium).catch(e=>{console.error(e);process.exitCode=1;});
+}
