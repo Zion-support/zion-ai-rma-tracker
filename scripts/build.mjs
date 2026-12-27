@@ -21,7 +21,13 @@ function render(lang, loc) {
     '<link rel="alternate" hreflang="' + l + '" href="' + base + slug(x) + '">');
   const nav = Object.entries(data.locales).map(([l,x]) => '<li><a href="./' + slug(x) + '" lang="' + l + '" hreflang="' + l + '"' +
     (l === lang ? ' aria-current="page"' : '') + '>' + escape(x.language) + '</a></li>');
-  const related = data.links.map(([url,label]) => '<li><a href="' + url + '" lang="en">' + escape(label) + '</a></li>');
+  const matcherLabels = {'pt-BR':'Comparador de peças de reposição',es:'Comparador de repuestos',fr:'Comparateur de pièces de rechange',de:'Ersatzteilvergleich'};
+  const related = data.links.map(([url,label]) => {
+    if (url === host + '/zion-ai-spare-parts-matcher/' && lang !== 'en') {
+      return '<li><a href="' + url + slug(loc) + '" lang="' + lang + '" hreflang="' + lang + '">' + escape(matcherLabels[lang]) + '</a></li>';
+    }
+    return '<li><a href="' + url + '" lang="en">' + escape(label) + '</a></li>';
+  });
   return [
     '<!doctype html>', '<html lang="' + lang + '">', '<head>', '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',

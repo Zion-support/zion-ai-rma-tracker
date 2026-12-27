@@ -4,6 +4,9 @@ const assert = require('node:assert/strict');
 const discoveryLabels = {"en":"Explore free online Discovery","pt-BR":"Explorar o Discovery online gratuito","es":"Explorar el Discovery gratuito en línea","fr":"Explorer le Discovery gratuit en ligne","de":"Kostenloses Online-Discovery erkunden"};
 const planLabels = {en:'Plans & pricing (English)','pt-BR':'Planos e preços',es:'Planes y precios (en inglés)',fr:'Offres et tarifs (en anglais)',de:'Tarife und Preise (auf Englisch)'};
 const origin = 'https://ziontechgroup.com';
+const matcherLabels = {en:'Spare Parts Matcher','pt-BR':'Comparador de peças de reposição',es:'Comparador de repuestos',fr:'Comparateur de pièces de rechange',de:'Ersatzteilvergleich'};
+const resourceLabels = {en:'Related resources (in English)','pt-BR':'Recursos relacionados (demais links em inglês)',es:'Recursos relacionados (otros enlaces en inglés)',fr:'Ressources associées (autres liens en anglais)',de:'Verwandte Ressourcen (weitere Links auf Englisch)'};
+const matcherFor = lang => origin + '/zion-ai-spare-parts-matcher/' + (lang==='en'?'':'index-'+lang.toLowerCase()+'.html');
 const plansFor = lang => origin + (lang === 'pt-BR' ? '/plans/' : '/en/plans/');
 const plansLanguage = lang => lang === 'pt-BR' ? 'pt-BR' : 'en';
 const discoveryFor = lang => origin + (lang === 'pt-BR' ? '' : '/' + lang) + '/discovery/';
@@ -18,8 +21,13 @@ function checkFooter(files) {
     assert.equal((html.match(/href="mailto:commercial@ziontechgroup\.com"/g)||[]).length,1,lang);
     assert.equal((html.match(/href="https:\/\/ziontechgroup\.com\/en\/plans\/" lang="en"/g)||[]).length,1,lang);
     assert.ok(!html.includes('RMA Tracker — Demo request'),lang);
+    assert.ok(html.includes('<section><h2>'+resourceLabels[lang]+'</h2><ul>'),lang);
+    const matcher = [...html.matchAll(/<a href="(https:\/\/ziontechgroup\.com\/zion-ai-spare-parts-matcher\/[^"]*)"([^>]*)>([^<]+)<\/a>/g)];
+    assert.deepEqual(matcher.map(([,href,attrs,text])=>[href,attrs,text]),[[matcherFor(lang),' lang="'+lang+'"'+(lang==='en'?'':' hreflang="'+lang+'"'),matcherLabels[lang]]],lang);
+    const references = html.split('<section><h2>'+resourceLabels[lang]+'</h2><ul>')[1].split('</ul></section>')[0];
+    assert.equal((references.match(/lang="en"/g)||[]).length,lang==='en'?8:7,lang);
   }
-  console.log('Five direct Discovery and Plans contracts; Commercial contact and English reference preserved');
+  console.log('Five direct Discovery, Plans and Matcher contracts; Commercial contact and other English references preserved');
 }
 async function check(files, chromium, launchOptions = {}) {
   const assert = require('node:assert/strict');
@@ -35,6 +43,7 @@ async function check(files, chromium, launchOptions = {}) {
       const guide = origin + '/zion-app-network/asset-return-verification-guide' + (suffix && '-' + suffix) + '.html#split-custody';
       const directory = origin + '/zion-app-network/directory-' + dir + '.html';
       const warranty = origin + '/warranty-lens/' + (suffix ? filename(suffix) : '') + '#warranty-example';
+      const matcher = matcherFor(lang);
       const plans = plansFor(lang);
       const discovery = discoveryFor(lang);
       const requests = [];
@@ -43,6 +52,7 @@ async function check(files, chromium, launchOptions = {}) {
         requests.push([route.request().method(),u.href]);
         if (u.origin !== origin || route.request().method() !== 'GET') return route.abort();
         // Separately verified public routes; deterministic fixtures perform no external requests.
+        if (u.href === matcher) return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+matcher+'"></head><main><h1>Matcher fixture</h1></main></html>'});
         if (u.href === plans) return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+plansLanguage(lang)+'"><head><link rel="canonical" href="'+plans+'"></head><main><h1>Plans fixture</h1></main></html>'});
         if (u.href === discovery) return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+discovery+'"></head><main><h1>Discovery fixture</h1><section id="dq"><h2>Priorities</h2></section></main></html>'});
         if (u.href === warranty.split('#')[0]) {
@@ -139,7 +149,29 @@ async function check(files, chromium, launchOptions = {}) {
       assert.equal(await page.locator('html').getAttribute('lang'),plansLanguage(lang));
       assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),plans);
       await page.goto(href(suffix));
-      assert.ok(requests.every(([method,url])=>method==='GET' && (url.startsWith(origin+prefix)||[guide.split('#')[0],warranty.split('#')[0],directory,plans,discovery].includes(url))));
+      await page.goto(href(suffix) + '#rma-example');
+      await page.waitForFunction(() => document.activeElement?.id === 'rma-example', undefined, {timeout:5000});
+      const resources = page.locator('main > section:last-of-type ul a');
+      assert.equal(await resources.count(),8);
+      const matcherLink = resources.nth(3);
+      assert.equal(await matcherLink.getAttribute('href'),matcher);
+      assert.equal(await matcherLink.getAttribute('lang'),lang);
+      assert.equal(await matcherLink.getAttribute('hreflang'),lang==='en'?null:lang);
+      assert.equal(await matcherLink.innerText(),matcherLabels[lang]);
+      for (const id of ['asset-return-guide','warranty-checklist','directory-return']) {
+        await page.keyboard.press('Tab');
+        assert.equal(await page.locator(':focus').getAttribute('id'),id);
+      }
+      for (let n=0;n<4;n++) {
+        await page.keyboard.press('Tab');
+        assert.equal(await resources.nth(n).evaluate(a=>a===document.activeElement),true);
+      }
+      await Promise.all([page.waitForURL(matcher),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),matcher);
+      console.log(lang+' '+width+'px: native Matcher destination and language');
+      await page.goto(href(suffix));
+      assert.ok(requests.every(([method,url])=>method==='GET' && (url.startsWith(origin+prefix)||[guide.split('#')[0],warranty.split('#')[0],directory,plans,discovery,matcher].includes(url))));
       console.log(lang+' '+width+'px: direct native Discovery #dq and Plans language; no email send');
       const [nextLang,nextSuffix] = entries[(entries.findIndex(x=>x[0]===lang)+1)%entries.length];
       await page.locator('nav a[hreflang="'+nextLang+'"]').press('Enter');
