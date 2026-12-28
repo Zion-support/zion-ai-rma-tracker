@@ -24,7 +24,10 @@
         "Review the warranty evidence checklist",
         "Warranty evidence does not replace the vendor’s written acceptance."
       ],
-      "triageLabel": "Ticket triage guide: record unconfirmed scope and impact"
+      "triageLabel": "Ticket triage guide: record unconfirmed scope and impact",
+      "partialCredit": "Separate fictional follow-up: if an expected credit of 200 USD has only 100 USD reconciled by Finance, the remaining 100 USD (200 − 100 = 100) stays pending. Record which items and amounts were reconciled; do not close the whole credit or assume the remainder is guaranteed.",
+      "quotePlanLabel": "Service cost planner: review replacement costs separately",
+      "quotePlanNote": "Do not deduct an expected credit from the replacement cost as if it were confirmed. The local planner does not approve a quote, post credit or transfer RMA data."
     },
     "pt-BR": {
       "route": "pt-br",
@@ -50,7 +53,10 @@
         "Consultar o checklist de evidências de garantia",
         "A documentação de garantia não substitui o aceite por escrito do fornecedor."
       ],
-      "triageLabel": "Guia de triagem de chamados: registre escopo e impacto não confirmados"
+      "triageLabel": "Guia de triagem de chamados: registre escopo e impacto não confirmados",
+      "partialCredit": "Acompanhamento fictício separado: se de um crédito esperado de USD 200 apenas USD 100 foram conciliados pelo Financeiro, os USD 100 restantes (200 − 100 = 100) ficam pendentes. Registre os itens e valores conciliados; não encerre o crédito inteiro nem presuma que o restante está garantido.",
+      "quotePlanLabel": "Planejador de custos de serviço: revise separadamente os custos de substituição",
+      "quotePlanNote": "Não desconte um crédito esperado do custo de substituição como se estivesse confirmado. O planejador local não aprova cotação, lança crédito nem transfere dados de RMA."
     },
     "es": {
       "route": "es",
@@ -76,7 +82,10 @@
         "Consultar la lista de comprobación de la garantía",
         "La documentación de la garantía no sustituye la aceptación por escrito del proveedor."
       ],
-      "triageLabel": "Guía de triaje de incidencias: registra el alcance y el impacto sin confirmar"
+      "triageLabel": "Guía de triaje de incidencias: registra el alcance y el impacto sin confirmar",
+      "partialCredit": "Seguimiento ficticio independiente: si de un abono esperado de 200 USD Finanzas solo ha conciliado 100 USD, los 100 USD restantes (200 − 100 = 100) quedan pendientes. Registre los artículos e importes conciliados; no cierre todo el abono ni suponga que el resto está garantizado.",
+      "quotePlanLabel": "Planificador de costes de servicio: revise por separado los costes de sustitución",
+      "quotePlanNote": "No deduzca un abono esperado del coste de sustitución como si estuviera confirmado. El planificador local no aprueba una cotización, contabiliza abonos ni transfiere datos de RMA."
     },
     "fr": {
       "route": "fr",
@@ -102,7 +111,10 @@
         "Consulter la liste des justificatifs de garantie",
         "Les justificatifs de garantie ne remplacent pas l’acceptation écrite du fournisseur."
       ],
-      "triageLabel": "Guide de tri des demandes : noter le périmètre et l’impact non confirmés"
+      "triageLabel": "Guide de tri des demandes : noter le périmètre et l’impact non confirmés",
+      "partialCredit": "Suivi fictif distinct : si, sur un avoir attendu de 200 USD, le service financier n’a rapproché que 100 USD, les 100 USD restants (200 − 100 = 100) demeurent en attente. Consignez les articles et les montants rapprochés ; ne clôturez pas l’avoir entier et ne supposez pas que le solde est garanti.",
+      "quotePlanLabel": "Planificateur des coûts de service : examiner séparément les coûts de remplacement",
+      "quotePlanNote": "Ne déduisez pas un avoir attendu du coût de remplacement comme s’il était confirmé. Le planificateur local n’approuve pas de devis, ne comptabilise pas d’avoir et ne transfère aucune donnée de RMA."
     },
     "de": {
       "route": "de",
@@ -128,7 +140,10 @@
         "Checkliste für Garantienachweise ansehen",
         "Garantienachweise ersetzen nicht die schriftliche Annahme durch den Lieferanten."
       ],
-      "triageLabel": "Leitfaden zur Ticketeinstufung: unbestätigten Umfang und Auswirkungen festhalten"
+      "triageLabel": "Leitfaden zur Ticketeinstufung: unbestätigten Umfang und Auswirkungen festhalten",
+      "partialCredit": "Separater fiktiver Folgeschritt: Wenn von einer erwarteten Gutschrift über 200 USD nur 100 USD durch die Buchhaltung abgeglichen wurden, bleiben 100 USD (200 − 100 = 100) offen. Dokumentieren Sie die abgeglichenen Artikel und Beträge; schließen Sie nicht die gesamte Gutschrift und gehen Sie nicht davon aus, dass der Rest garantiert ist.",
+      "quotePlanLabel": "Servicekostenplaner: Ersatzkosten separat prüfen",
+      "quotePlanNote": "Ziehen Sie eine erwartete Gutschrift nicht wie eine bestätigte Gutschrift von den Ersatzkosten ab. Der lokale Planer genehmigt kein Angebot, bucht keine Gutschrift und überträgt keine RMA-Daten."
     }
   },
   "links": [
