@@ -23,7 +23,8 @@
       "warrantyLink": [
         "Review the warranty evidence checklist",
         "Warranty evidence does not replace the vendor’s written acceptance."
-      ]
+      ],
+      "triageLabel": "Ticket triage guide: record unconfirmed scope and impact"
     },
     "pt-BR": {
       "route": "pt-br",
@@ -48,7 +49,8 @@
       "warrantyLink": [
         "Consultar o checklist de evidências de garantia",
         "A documentação de garantia não substitui o aceite por escrito do fornecedor."
-      ]
+      ],
+      "triageLabel": "Guia de triagem de chamados: registre escopo e impacto não confirmados"
     },
     "es": {
       "route": "es",
@@ -73,7 +75,8 @@
       "warrantyLink": [
         "Consultar la lista de comprobación de la garantía",
         "La documentación de la garantía no sustituye la aceptación por escrito del proveedor."
-      ]
+      ],
+      "triageLabel": "Guía de triaje de incidencias: registra el alcance y el impacto sin confirmar"
     },
     "fr": {
       "route": "fr",
@@ -98,7 +101,8 @@
       "warrantyLink": [
         "Consulter la liste des justificatifs de garantie",
         "Les justificatifs de garantie ne remplacent pas l’acceptation écrite du fournisseur."
-      ]
+      ],
+      "triageLabel": "Guide de tri des demandes : noter le périmètre et l’impact non confirmés"
     },
     "de": {
       "route": "de",
@@ -123,7 +127,8 @@
       "warrantyLink": [
         "Checkliste für Garantienachweise ansehen",
         "Garantienachweise ersetzen nicht die schriftliche Annahme durch den Lieferanten."
-      ]
+      ],
+      "triageLabel": "Leitfaden zur Ticketeinstufung: unbestätigten Umfang und Auswirkungen festhalten"
     }
   },
   "links": [
@@ -148,8 +153,8 @@
       "Field Dispatch Optimizer"
     ],
     [
-      "https://ziontechgroup.com/zion-ai-ticket-triage/",
-      "Ticket Triage"
+      "https://ziontechgroup.com/ticket-triage-ai/",
+      "Ticket Triage guide"
     ],
     [
       "https://ziontechgroup.com/zion-sla-cost-calculator/",
