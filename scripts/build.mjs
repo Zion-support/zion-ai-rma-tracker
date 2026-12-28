@@ -26,6 +26,9 @@ function render(lang, loc) {
     if (url === host + '/zion-ai-spare-parts-matcher/' && lang !== 'en') {
       return '<li><a href="' + url + slug(loc) + '" lang="' + lang + '" hreflang="' + lang + '">' + escape(matcherLabels[lang]) + '</a></li>';
     }
+    if (url === host + '/zion-ai-quote-builder/') {
+      return '<li><a id="quote-planning-link" href="' + host + '/quote-builder-ai/' + (lang === 'en' ? '' : loc.directory + '/') + '#calculator" lang="' + lang + '" hreflang="' + lang + '" aria-describedby="quote-planning-note">' + escape(loc.quotePlanLabel) + '</a>. <span id="quote-planning-note">' + escape(loc.quotePlanNote) + '</span></li>';
+    }
     if (url === host + '/ticket-triage-ai/') {
       return '<li><a id="triage-related" href="' + url + slug(loc) + '#triage-example" lang="' + lang + '" hreflang="' + lang + '">' + escape(loc.triageLabel) + '</a></li>';
     }
@@ -44,6 +47,7 @@ function render(lang, loc) {
     '<section class="example" aria-labelledby="rma-example">',
     '<h2 id="rma-example" tabindex="-1">' + scenario + '</h2>', '<p>' + text + '</p>',
     '<ol><li>' + delivery + '</li><li>' + review + '</li><li>' + credit + '</li></ol>',
+    '<p id="partial-credit-example">' + escape(loc.partialCredit) + '</p>',
     '<p class="actions"><a id="asset-return-guide" href="' + guide(loc) + '" hreflang="' + lang + '">' + guideLabel + '</a></p>',
     '<p class="actions"><a id="warranty-checklist" href="' + warranty(loc) + '" hreflang="' + lang + '">' + warrantyLabel + '</a>. ' + warrantyNote + '</p>',
     '</section>', '<p class="actions"><a id="directory-return" href="' + directory(loc) + '" hreflang="' + lang + '">' + dirLabel + '</a></p>',

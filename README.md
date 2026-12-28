@@ -26,6 +26,8 @@ Zion AI RMA Tracker — read-only, fictional RMA handoff checklist for distingui
 
 ## Read-only RMA handoff checklist
 
-Use the language selector on the homepage for EN, PT-BR, ES, FR and DE. The fictional example separates carrier delivery, vendor acceptance and finance credit. It does not process returns, predict dates, send data or post credit.
+Use the language selector on the homepage for EN, PT-BR, ES, FR and DE. The fictional example separates carrier delivery, vendor acceptance and finance credit. It does not process returns, predict dates, send data or post credit. In a separate fictional follow-up, an expected USD 200 with USD 100 reconciled leaves USD 100 pending. Do not treat expected credit as confirmed replacement cost relief.
+
+Separate local service-cost planning: [en](https://ziontechgroup.com/quote-builder-ai/#calculator) · [pt-BR](https://ziontechgroup.com/quote-builder-ai/pt/#calculator) · [es](https://ziontechgroup.com/quote-builder-ai/es/#calculator) · [fr](https://ziontechgroup.com/quote-builder-ai/fr/#calculator) · [de](https://ziontechgroup.com/quote-builder-ai/de/#calculator). No approved quote, credit posting or RMA data transfer.
 
 Regenerate via `node scripts/build.mjs`; validate via `node scripts/build.mjs --check`. Browser QA runs the checked-in pages and local destination fixtures at 390px and 1366px without external navigation.
