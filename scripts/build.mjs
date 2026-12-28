@@ -16,7 +16,7 @@ function render(lang, loc) {
   const [warrantyLabel, warrantyNote] = loc.warrantyLink.map(escape);
   const plansURL = host + (lang === 'pt-BR' ? '/plans/' : '/en/plans/');
   const plansLang = lang === 'pt-BR' ? 'pt-BR' : 'en';
-  const discoveryURL = host + (lang === 'pt-BR' ? '' : '/' + lang) + '/discovery/#dq';
+  const discoveryURL = host + '/' + loc.directory + '/discovery/#dq';
   const translations = Object.entries(data.locales).map(([l,x]) =>
     '<link rel="alternate" hreflang="' + l + '" href="' + base + slug(x) + '">');
   const nav = Object.entries(data.locales).map(([l,x]) => '<li><a href="./' + slug(x) + '" lang="' + l + '" hreflang="' + l + '"' +

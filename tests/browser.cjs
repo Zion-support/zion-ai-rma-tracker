@@ -9,8 +9,13 @@ const resourceLabels = {en:'Related resources (in English)','pt-BR':'Recursos re
 const matcherFor = lang => origin + '/zion-ai-spare-parts-matcher/' + (lang==='en'?'':'index-'+lang.toLowerCase()+'.html');
 const plansFor = lang => origin + (lang === 'pt-BR' ? '/plans/' : '/en/plans/');
 const plansLanguage = lang => lang === 'pt-BR' ? 'pt-BR' : 'en';
-const discoveryFor = lang => origin + (lang === 'pt-BR' ? '' : '/' + lang) + '/discovery/';
+const discoveryFor = lang => origin + '/' + (lang === 'pt-BR' ? 'pt' : lang) + '/discovery/';
 function checkFooter(files) {
+  const readme = fs.readFileSync(path.join(__dirname,'..','README.md'),'utf8');
+  assert.ok(readme.includes('read-only, fictional RMA handoff checklist'));
+  assert.ok(!readme.includes('AI status prediction'));
+  assert.ok(!readme.includes('Discovery call:'));
+  for (const lang of Object.keys(discoveryLabels)) assert.ok(readme.includes(discoveryFor(lang)+'#dq'));
   for(const [lang,label] of Object.entries(discoveryLabels)) {
     const file = lang==='en'?'index.html':'index-'+lang.toLowerCase()+'.html';
     const html = files[file];
@@ -143,6 +148,7 @@ async function check(files, chromium, launchOptions = {}) {
       assert.equal(await page.locator('html').getAttribute('lang'),lang);
       assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),discovery);
       assert.equal(await page.locator('#dq').count(),1);
+      assert.equal(await page.locator('#dq').isVisible(),true);
       await page.goto(href(suffix));
       await page.locator('#plans').press('Enter');
       await page.waitForURL(plans);

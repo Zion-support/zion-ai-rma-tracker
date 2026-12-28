@@ -1,9 +1,9 @@
 # zion-ai-rma-tracker
-Zion AI RMA Tracker — end-to-end RMA lifecycle management with AI status prediction for hardware returns. Part of the Zion Tech Group AI apps network.
+Zion AI RMA Tracker — read-only, fictional RMA handoff checklist for distinguishing carrier delivery, vendor acceptance and finance credit; no live RMA lifecycle management or status prediction. Part of the Zion Tech Group AI apps network.
 
 - 🌐 Live app: https://ziontechgroup.com/zion-ai-rma-tracker/
 - 💼 Plans & pricing: https://ziontechgroup.com/en/plans/
-- 📞 Discovery call: https://ziontechgroup.com/discovery/
+- Free online Discovery: [English](https://ziontechgroup.com/en/discovery/#dq) · [Português (Brasil)](https://ziontechgroup.com/pt/discovery/#dq) · [Español](https://ziontechgroup.com/es/discovery/#dq) · [Français](https://ziontechgroup.com/fr/discovery/#dq) · [Deutsch](https://ziontechgroup.com/de/discovery/#dq)
 - 🧰 All tools: https://ziontechgroup.com/tools/
 
 ## Zion App Network (related apps)
