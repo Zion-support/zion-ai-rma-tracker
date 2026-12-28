@@ -26,6 +26,9 @@ function render(lang, loc) {
     if (url === host + '/zion-ai-spare-parts-matcher/' && lang !== 'en') {
       return '<li><a href="' + url + slug(loc) + '" lang="' + lang + '" hreflang="' + lang + '">' + escape(matcherLabels[lang]) + '</a></li>';
     }
+    if (url === host + '/ticket-triage-ai/') {
+      return '<li><a id="triage-related" href="' + url + slug(loc) + '#triage-example" lang="' + lang + '" hreflang="' + lang + '">' + escape(loc.triageLabel) + '</a></li>';
+    }
     return '<li><a href="' + url + '" lang="en">' + escape(label) + '</a></li>';
   });
   return [

@@ -6,6 +6,9 @@ const planLabels = {en:'Plans & pricing (English)','pt-BR':'Planos e preços',es
 const origin = 'https://ziontechgroup.com';
 const matcherLabels = {en:'Spare Parts Matcher','pt-BR':'Comparador de peças de reposição',es:'Comparador de repuestos',fr:'Comparateur de pièces de rechange',de:'Ersatzteilvergleich'};
 const resourceLabels = {en:'Related resources (in English)','pt-BR':'Recursos relacionados (demais links em inglês)',es:'Recursos relacionados (otros enlaces en inglés)',fr:'Ressources associées (autres liens en anglais)',de:'Verwandte Ressourcen (weitere Links auf Englisch)'};
+const triageLabels = {"en":"Ticket triage guide: record unconfirmed scope and impact","pt-BR":"Guia de triagem de chamados: registre escopo e impacto não confirmados","es":"Guía de triaje de incidencias: registra el alcance y el impacto sin confirmar","fr":"Guide de tri des demandes : noter le périmètre et l’impact non confirmés","de":"Leitfaden zur Ticketeinstufung: unbestätigten Umfang und Auswirkungen festhalten"};
+const triageFor = lang => origin + '/ticket-triage-ai/' + (lang==='en'?'':'index-'+lang.toLowerCase()+'.html') + '#triage-example';
+const legacyRelated = [["https://ziontechgroup.com/","Home"],["https://ziontechgroup.com/en/plans/","Plans & Pricing"],["https://ziontechgroup.com/zion-ai-quote-builder/","AI Quote Builder"],["https://ziontechgroup.com/zion-ai-field-dispatch-optimizer/","Field Dispatch Optimizer"],["https://ziontechgroup.com/zion-sla-cost-calculator/","SLA Cost Calculator"],["https://ziontechgroup.com/zion-ai-agent-marketplace/","Agent Marketplace"]];
 const matcherFor = lang => origin + '/zion-ai-spare-parts-matcher/' + (lang==='en'?'':'index-'+lang.toLowerCase()+'.html');
 const plansFor = lang => origin + (lang === 'pt-BR' ? '/plans/' : '/en/plans/');
 const plansLanguage = lang => lang === 'pt-BR' ? 'pt-BR' : 'en';
@@ -30,7 +33,11 @@ function checkFooter(files) {
     const matcher = [...html.matchAll(/<a href="(https:\/\/ziontechgroup\.com\/zion-ai-spare-parts-matcher\/[^"]*)"([^>]*)>([^<]+)<\/a>/g)];
     assert.deepEqual(matcher.map(([,href,attrs,text])=>[href,attrs,text]),[[matcherFor(lang),' lang="'+lang+'"'+(lang==='en'?'':' hreflang="'+lang+'"'),matcherLabels[lang]]],lang);
     const references = html.split('<section><h2>'+resourceLabels[lang]+'</h2><ul>')[1].split('</ul></section>')[0];
-    assert.equal((references.match(/lang="en"/g)||[]).length,lang==='en'?8:7,lang);
+    assert.equal((references.match(/\slang="en"/g)||[]).length,lang==='en'?8:6,lang);
+    assert.deepEqual([...references.matchAll(/<a id="triage-related" href="([^"]+)" lang="([^"]+)" hreflang="([^"]+)">([^<]+)<\/a>/g)].map(([,href,language,hreflang,text])=>[href,language,hreflang,text]),[[triageFor(lang),lang,lang,triageLabels[lang]]],lang);
+    assert.ok(!references.includes('/zion-ai-ticket-triage/'),lang);
+    const oldRefs = [...references.matchAll(/<a href="([^"]+)" lang="en">([^<]+)<\/a>/g)].filter(([,url])=>url !== matcherFor('en')).map(([,url,text])=>[url,text.replaceAll('&amp;','&')]);
+    assert.deepEqual(oldRefs,legacyRelated,lang);
   }
   console.log('Five direct Discovery, Plans and Matcher contracts; Commercial contact and other English references preserved');
 }
@@ -49,6 +56,7 @@ async function check(files, chromium, launchOptions = {}) {
       const directory = origin + '/zion-app-network/directory-' + dir + '.html';
       const warranty = origin + '/warranty-lens/' + (suffix ? filename(suffix) : '') + '#warranty-example';
       const matcher = matcherFor(lang);
+      const triage = triageFor(lang);
       const plans = plansFor(lang);
       const discovery = discoveryFor(lang);
       const requests = [];
@@ -57,6 +65,7 @@ async function check(files, chromium, launchOptions = {}) {
         requests.push([route.request().method(),u.href]);
         if (u.origin !== origin || route.request().method() !== 'GET') return route.abort();
         // Separately verified public routes; deterministic fixtures perform no external requests.
+        if (u.href === triage.split('#')[0]) return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+triage.split('#')[0]+'"></head><main><h1 id="triage-example" tabindex="-1">Read-only triage evidence fixture</h1></main></html>'});
         if (u.href === matcher) return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+matcher+'"></head><main><h1>Matcher fixture</h1></main></html>'});
         if (u.href === plans) return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+plansLanguage(lang)+'"><head><link rel="canonical" href="'+plans+'"></head><main><h1>Plans fixture</h1></main></html>'});
         if (u.href === discovery) return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+discovery+'"></head><main><h1>Discovery fixture</h1><section id="dq"><h2>Priorities</h2></section></main></html>'});
@@ -176,8 +185,32 @@ async function check(files, chromium, launchOptions = {}) {
       assert.equal(await page.locator('html').getAttribute('lang'),lang);
       assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),matcher);
       console.log(lang+' '+width+'px: native Matcher destination and language');
+      await page.goto(href(suffix)+'#rma-example');
+      await page.waitForFunction(() => document.activeElement?.id === 'rma-example', undefined, {timeout:5000});
+      assert.equal(await resources.nth(5).getAttribute('id'),'triage-related');
+      assert.equal(await resources.nth(5).getAttribute('href'),triage);
+      assert.equal(await resources.nth(5).getAttribute('lang'),lang);
+      assert.equal(await resources.nth(5).getAttribute('hreflang'),lang);
+      assert.equal(await resources.nth(5).innerText(),triageLabels[lang]);
+      for (let n=0;n<3;n++) await page.keyboard.press('Tab');
+      for (let n=0;n<6;n++) {
+        await page.keyboard.press('Tab');
+        assert.equal(await resources.nth(n).evaluate(a=>a===document.activeElement),true);
+      }
+      assert.equal(await resources.nth(5).evaluate(a=>getComputedStyle(a).outlineStyle),'solid');
+      await Promise.all([page.waitForURL(triage),page.keyboard.press('Enter')]);
+      await page.waitForFunction(() => document.activeElement?.id === 'triage-example', undefined, {timeout:5000});
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),triage.split('#')[0]);
+      assert.equal(await page.locator('form, input, select, textarea, button, script, iframe').count(),0);
+      await page.goBack();
+      assert.equal(page.url(),href(suffix)+'#rma-example');
+      assert.equal(await page.locator('.example p').first().innerText(),scenario);
+      assert.equal(await resources.count(),8);
+      assert.equal(await page.locator('form, input, select, textarea, button, script, iframe').count(),0);
+      console.log(lang+' '+width+'px: native read-only triage destination, focus and Back preserve RMA evidence');
       await page.goto(href(suffix));
-      assert.ok(requests.every(([method,url])=>method==='GET' && (url.startsWith(origin+prefix)||[guide.split('#')[0],warranty.split('#')[0],directory,plans,discovery,matcher].includes(url))));
+      assert.ok(requests.every(([method,url])=>method==='GET' && (url.startsWith(origin+prefix)||[guide.split('#')[0],warranty.split('#')[0],directory,plans,discovery,matcher,triage.split('#')[0]].includes(url))));
       console.log(lang+' '+width+'px: direct native Discovery #dq and Plans language; no email send');
       const [nextLang,nextSuffix] = entries[(entries.findIndex(x=>x[0]===lang)+1)%entries.length];
       await page.locator('nav a[hreflang="'+nextLang+'"]').press('Enter');
@@ -193,6 +226,12 @@ async function check(files, chromium, launchOptions = {}) {
 const names = ['index.html','index-pt-br.html','index-es.html','index-fr.html','index-de.html'];
 const files = Object.fromEntries(names.map(name => [name,fs.readFileSync(path.join(__dirname,'..',name),'utf8')]));
 checkFooter(files);
+for (const replacement of ['/zion-ai-ticket-triage/','/ticket-triage-ai/#triage-example']) {
+  const mutation = {...files,'index-pt-br.html':files['index-pt-br.html'].replace(triageFor('pt-BR'),origin+replacement)};
+  assert.throws(()=>checkFooter(mutation));
+}
+assert.throws(()=>checkFooter({...files,'index-pt-br.html':files['index-pt-br.html'].replace(triageLabels['pt-BR'],'Classifica e encaminha chamados automaticamente')}));
+console.log('Localized triage legacy URL / wrong-language route / unsupported automation mutations rejected');
 if(!process.argv.includes('--static-only')) {
   const {chromium} = require('playwright');
   check(files,chromium).catch(e=>{console.error(e);process.exitCode=1;});
